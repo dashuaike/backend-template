@@ -1,9 +1,8 @@
 import type { ComponentType } from 'react'
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
 import Layout from '@/components/Layout'
-import { routeMetaList } from '@/config/routeMeta'
+import { routeMetaList, type RouteMetaEntry } from '@/config/routeMeta'
 
-/** 按目录自动加载：pages/<folderPath>/index.tsx，folderPath 支持嵌套如 System/Manage */
 const pageModules = import.meta.glob<{ default: ComponentType }>('@/pages/**/index.tsx')
 
 function getLazy(folderPath: string) {
@@ -17,13 +16,16 @@ function getLazy(folderPath: string) {
     loader().then((mod) => ({ Component: (mod as { default: ComponentType }).default }))
 }
 
-/** 根据 routeMeta 与目录自动注册嵌套路由 */
+/** 有 index 的懒加载页面；无 index 的父级只渲染 Outlet（内容区即 Layout 占位） */
 export function createAppRouter() {
-  const children = routeMetaList.map((entry) => {
-    const lazy = getLazy(entry.folderPath)
-    return entry.path === '/'
-      ? { index: true as const, lazy }
-      : { path: entry.path.slice(1), lazy }
+  const children = routeMetaList.map((entry: RouteMetaEntry) => {
+    if (entry.path === '/') {
+      return { index: true as const, lazy: getLazy(entry.folderPath) }
+    }
+    if (entry.hasIndex) {
+      return { path: entry.path.slice(1), lazy: getLazy(entry.folderPath) }
+    }
+    return { path: entry.path.slice(1), element: <Outlet /> }
   })
 
   return createBrowserRouter([

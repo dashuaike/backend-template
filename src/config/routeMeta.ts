@@ -1,18 +1,19 @@
 /**
- * 路由从目录自动注册：扫描 pages 下所有 index.tsx，path 由目录名推导，meta 来自同目录 route.config.ts（可选）。
- * store、菜单只依赖 getMeta 与 routeMetaList；pathToFolder 供 router 懒加载用。
+ * 路由从目录自动注册：扫描 pages 下 index.tsx 与 config.ts，path 由目录名推导，meta 来自同目录 config.ts（可选）。
+ * 仅有 config.ts 无 index.tsx 的目录只作菜单分组，对应路由仅渲染 Outlet（内容区为 Layout 占位）。
  */
 
 export interface RouteMeta {
   titleKey: string
   hideInMenu?: boolean
-  order?: number
 }
 
 export interface RouteMetaEntry {
   path: string
   folderPath: string
   meta: RouteMeta
+  /** 该 path 是否有 index.tsx；无则路由只渲染 Outlet */
+  hasIndex: boolean
 }
 
 const INDEX_FOLDERS = new Set(['Dashboard', 'Home', 'Index'])
@@ -21,7 +22,6 @@ function pascalToKebab(s: string): string {
   return s.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
-/** path 转 menu key：/system-manage -> systemManage，/system/manage -> system.manage */
 function pathToMenuKey(path: string): string {
   if (path === '/') return 'home'
   return path
@@ -33,14 +33,18 @@ function pathToMenuKey(path: string): string {
     .join('.')
 }
 
-/** 从 glob key 抽出相对 pages 的文件夹路径，如 Docs 或 System/Manage */
 function getFolderPathFromKey(key: string): string {
   const normalized = key.replace(/\\/g, '/')
   const match = normalized.match(/[/]pages[/](.+)[/]index\.tsx$/)
   return match ? match[1].trim() : ''
 }
 
-/** 从文件夹路径推导路由 path：Dashboard -> /，System/Manage -> /system/manage */
+function getFolderPathFromConfigKey(key: string): string {
+  const normalized = key.replace(/\\/g, '/')
+  const m = normalized.match(/pages[/](.+)[/]config\.ts$/)
+  return m ? m[1].trim() : ''
+}
+
 function folderPathToRoutePath(folderPath: string): string {
   const segments = folderPath.split(/[/\\]/).filter(Boolean)
   if (segments.length === 0) return '/'
@@ -48,30 +52,32 @@ function folderPathToRoutePath(folderPath: string): string {
   return '/' + segments.map(pascalToKebab).join('/')
 }
 
-/** 扫描 pages 与 route.config，生成路由列表（path、folderPath、meta） */
 function buildRouteMetaList(): RouteMetaEntry[] {
   const pageModules = import.meta.glob<unknown>('@/pages/**/index.tsx')
-  const configModules = import.meta.glob<{ default: RouteMeta }>('@/pages/**/route.config.ts', {
+  const configModules = import.meta.glob<{ default: RouteMeta }>('@/pages/**/config.ts', {
     eager: true,
   })
 
   const metaByFolder = new Map<string, RouteMeta>()
+  const configFolderPaths = new Set<string>()
   for (const [key, mod] of Object.entries(configModules)) {
+    const folderPath = getFolderPathFromConfigKey(key)
+    if (!folderPath) continue
+    configFolderPaths.add(folderPath)
     const meta = mod?.default
     if (!meta || typeof meta !== 'object') continue
-    const normalized = key.replace(/\\/g, '/')
-    const m = normalized.match(/pages[/](.+)[/]route\.config\.ts$/)
-    if (m) metaByFolder.set(m[1], meta)
+    metaByFolder.set(folderPath, meta)
   }
 
-  const folderPaths = Object.keys(pageModules)
-    .map(getFolderPathFromKey)
-    .filter(Boolean)
+  const indexFolderPaths = new Set(
+    Object.keys(pageModules).map(getFolderPathFromKey).filter(Boolean)
+  )
+  const allFolderPaths = new Set<string>([...indexFolderPaths, ...configFolderPaths])
 
   const seenPaths = new Set<string>()
   const entries: RouteMetaEntry[] = []
 
-  folderPaths.forEach((folderPath, index) => {
+  allFolderPaths.forEach((folderPath) => {
     const path = folderPathToRoutePath(folderPath)
     if (seenPaths.has(path)) return
     seenPaths.add(path)
@@ -80,27 +86,19 @@ function buildRouteMetaList(): RouteMetaEntry[] {
     const defaultTitleKey = path === '/' ? 'menu.home' : `menu.${pathToMenuKey(path)}`
     const meta: RouteMeta = {
       titleKey: custom?.titleKey ?? defaultTitleKey,
-      order: custom?.order ?? index,
       hideInMenu: custom?.hideInMenu,
     }
-    entries.push({ path, folderPath, meta })
+    const hasIndex = indexFolderPaths.has(folderPath)
+    entries.push({ path, folderPath, meta, hasIndex })
   })
 
-  entries.sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99))
   return entries
 }
 
 export const routeMetaList: RouteMetaEntry[] = buildRouteMetaList()
 
 const metaByPath = new Map<string, RouteMeta>(routeMetaList.map((e) => [e.path, e.meta]))
-const folderByPath = new Map<string, string>(routeMetaList.map((e) => [e.path, e.folderPath]))
 
-/** 根据 pathname 取 meta，store / 菜单仅依赖此 */
 export function getMeta(pathname: string): RouteMeta | undefined {
   return metaByPath.get(pathname || '/')
-}
-
-/** path -> pages 下文件夹路径（含嵌套，如 System/Manage），供 router 懒加载 */
-export function pathToFolder(path: string): string {
-  return folderByPath.get(path) ?? ''
 }

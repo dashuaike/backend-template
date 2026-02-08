@@ -30,7 +30,6 @@ interface TabState {
   setActiveKey: (key: string) => void
   removeOtherTabs: (key: string) => void
   removeAllTabs: () => void
-  getCachedKeys: () => Set<string>
 }
 
 /** 从 search 生成 Tab 显示后缀：仅 id 时返回值，多参数时返回 key=value 拼接 */
@@ -71,37 +70,27 @@ function isHomeTab(tab: TabItem) {
 
 export const useTabStore = create<TabState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       tabs: [],
       activeKey: '',
 
       addTab: (options) => {
-    const { pathname, path, titleKey, isMulti, queryLabel } = options
-    if (pathname === HOME_PATH) return
-    const key = isMulti ? path : pathname
-    set((state) => {
-      const exists = state.tabs.some((t) => t.key === key)
-      const updateTabPayload = (t: TabItem) =>
-        t.key === key ? { ...t, path, queryLabel } : t
-
-      if (exists) {
-        const tabs = state.tabs.map(updateTabPayload)
-        if (state.activeKey === key) return { tabs }
-        return { tabs, activeKey: key }
-      }
-      const newTab: TabItem = {
-        key,
-        pathname,
-        path,
-        titleKey,
-        queryLabel,
-      }
-      return {
-        tabs: [...state.tabs, newTab],
-        activeKey: key,
-      }
-    })
-  },
+        const { pathname, path, titleKey, isMulti, queryLabel } = options
+        if (pathname === HOME_PATH) return
+        const key = isMulti ? path : pathname
+        set((state) => {
+          const exists = state.tabs.some((t) => t.key === key)
+          const updateTabPayload = (t: TabItem) =>
+            t.key === key ? { ...t, path, queryLabel } : t
+          if (exists) {
+            const tabs = state.tabs.map(updateTabPayload)
+            if (state.activeKey === key) return { tabs }
+            return { tabs, activeKey: key }
+          }
+          const newTab: TabItem = { key, pathname, path, titleKey, queryLabel }
+          return { tabs: [...state.tabs, newTab], activeKey: key }
+        })
+      },
 
       removeTab: (key) => {
         set((state) => {
@@ -127,8 +116,6 @@ export const useTabStore = create<TabState>()(
         })),
 
       removeAllTabs: () => set({ tabs: [], activeKey: '' }),
-
-      getCachedKeys: () => new Set(get().tabs.map((t) => t.key)),
     }),
     {
       name: TAB_STORAGE_KEY,

@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useTabStore } from '@/stores/tabStore'
-import { getAddTabOptionsFromLocation } from '@/stores/tabStore'
+import { useTabStore, getAddTabOptionsFromLocation } from '@/stores/tabStore'
 import { useMenuStore } from '@/stores/menuStore'
 import { getAccessiblePaths } from '@/types/menu'
 
@@ -22,10 +21,14 @@ export function useLayoutRouter() {
     if (!allowed.has(pathname)) navigate('/', { replace: true })
   }, [backendItems, pathname, navigate])
 
-  // URL 变化时登记 tab
+  // URL 变化时登记 tab；带 search 时用 path 作 key，与多开一致，避免重复 tab
   useEffect(() => {
     if (pathname === '/') return
-    addTab(getAddTabOptionsFromLocation(pathname, search))
+    addTab(
+      getAddTabOptionsFromLocation(pathname, search, {
+        isMulti: search.length > 0,
+      })
+    )
   }, [pathname, search, addTab])
 
   // 无 tab 时回首页

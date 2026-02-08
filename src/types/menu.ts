@@ -1,15 +1,13 @@
-/** 后端返回的菜单项结构，可与 routeConfig 并存：有后端数据时优先用后端 */
+/** 后端返回的菜单项：path、图标、子节点；菜单文案优先用前端 config 的 titleKey */
 export interface BackendMenuItem {
   path: string
-  /** 直接文案（与 titleKey 二选一） */
+  /** 直接文案（无 config 或需后端动态标题时用） */
   title?: string
-  /** i18n key（与 title 二选一） */
+  /** i18n key（无 config 时兜底用） */
   titleKey?: string
-  /** 图标名，如 HomeOutlined、FileTextOutlined，对应 @ant-design/icons */
+  /** 图标名，如 HomeOutlined，对应 @ant-design/icons */
   icon?: string
-  order?: number
   hideInMenu?: boolean
-  /** 子菜单（嵌套路由/子页面） */
   children?: BackendMenuItem[]
 }
 

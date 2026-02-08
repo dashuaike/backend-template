@@ -9,7 +9,7 @@ import {
   InfoCircleOutlined,
 } from '@ant-design/icons'
 import { useMenuStore } from '@/stores/menuStore'
-import { routeMetaList } from '@/config/routeMeta'
+import { getMeta, routeMetaList } from '@/config/routeMeta'
 import type { BackendMenuItem } from '@/types/menu'
 
 const iconByName: Record<string, React.ReactNode> = {
@@ -25,13 +25,15 @@ function mapBackendItem(
   item: BackendMenuItem,
   t: (key: string) => string
 ): NonNullable<MenuProps['items']>[number] {
-  const label = item.titleKey ? t(item.titleKey) : item.title ?? item.path
+  const meta = getMeta(item.path)
+  const label = meta?.titleKey
+    ? t(meta.titleKey)
+    : item.titleKey
+      ? t(item.titleKey)
+      : item.title ?? item.path
   const icon = item.icon ? iconByName[item.icon] : undefined
   const children = item.children?.length
-    ? item.children
-        .filter((c) => !c.hideInMenu)
-        .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
-        .map((c) => mapBackendItem(c, t))
+    ? item.children.filter((c) => !c.hideInMenu).map((c) => mapBackendItem(c, t))
     : undefined
   return {
     key: item.path,
@@ -42,32 +44,17 @@ function mapBackendItem(
 }
 
 function mapBackendToMenuItems(backend: BackendMenuItem[], t: (key: string) => string): MenuProps['items'] {
-  const list = backend
+  return backend
     .filter((item) => !item.hideInMenu)
-    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
-  return list.map((item) => mapBackendItem(item, t))
-}
-
-/** path 对应图标（与目录推导的 path 一致，嵌套 path 可在此追加） */
-const pathToIconName: Record<string, string> = {
-  '/': 'HomeOutlined',
-  '/docs': 'FileTextOutlined',
-  '/system': 'SettingOutlined',
-  '/system/manage': 'TeamOutlined',
-  '/error-pages': 'WarningOutlined',
-  '/system-manage': 'TeamOutlined',
-  '/detail': 'FileTextOutlined',
-  '/about': 'InfoCircleOutlined',
+    .map((item) => mapBackendItem(item, t))
 }
 
 function mapRouteMetaToMenuItems(t: (key: string) => string): MenuProps['items'] {
   return routeMetaList
     .filter((e) => !e.meta.hideInMenu)
-    .sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99))
     .map((e) => ({
       key: e.path,
-      icon: iconByName[pathToIconName[e.path] ?? ''] ?? undefined,
-      label: t(e.meta.titleKey ?? 'menu.home'),
+      label: t(e.meta.titleKey),
     }))
 }
 

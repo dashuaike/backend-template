@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useTabStore } from '@/stores/tabStore'
-import { getAddTabOptionsFromLocation } from '@/stores/tabStore'
+import { useTabStore, getAddTabOptionsFromLocation } from '@/stores/tabStore'
 
 export interface MultiOpenLinkProps {
   /** 目标 pathname */

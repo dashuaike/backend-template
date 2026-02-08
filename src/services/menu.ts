@@ -9,21 +9,17 @@ import type { BackendMenuItem } from '@/types/menu'
  */
 export async function fetchMenuFromBackend(): Promise<BackendMenuItem[]> {
   const mock: BackendMenuItem[] = [
-    { path: '/', titleKey: 'menu.home', icon: 'HomeOutlined', order: 0 },
-    { path: '/docs', titleKey: 'menu.docs', icon: 'FileTextOutlined', order: 1 },
+    { path: '/', icon: 'HomeOutlined' },
+    { path: '/docs', icon: 'FileTextOutlined' },
     {
       path: '/system',
-      titleKey: 'menu.system',
       icon: 'SettingOutlined',
-      order: 2,
-      children: [
-        { path: '/system/manage', titleKey: 'menu.systemManageNested', icon: 'TeamOutlined', order: 1 },
-      ],
+      children: [{ path: '/system/manage', icon: 'TeamOutlined' }],
     },
-    { path: '/error-pages', titleKey: 'menu.errorPages', icon: 'WarningOutlined', order: 3 },
-    { path: '/system-manage', titleKey: 'menu.systemManage', icon: 'TeamOutlined', order: 4 },
-    { path: '/detail', titleKey: 'menu.detail', icon: 'FileTextOutlined', order: 5 },
-    { path: '/about', titleKey: 'menu.about', icon: 'InfoCircleOutlined', order: 6 },
+    { path: '/error-pages', icon: 'WarningOutlined' },
+    { path: '/system-manage', icon: 'TeamOutlined' },
+    { path: '/detail', icon: 'FileTextOutlined' },
+    { path: '/about', icon: 'InfoCircleOutlined' },
   ]
   await new Promise((r) => setTimeout(r, 100))
   return mock
