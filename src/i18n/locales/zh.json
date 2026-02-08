@@ -1,0 +1,51 @@
+{
+  "docs": {
+    "openWithId": "打开 (id={{id}})",
+    "multiOpenHint": "此页支持多开：通过链接或访问 /docs?id=1、/docs?id=2 可开多个 Tab。"
+  },
+  "menu": {
+    "home": "首页",
+    "docs": "文档",
+    "system": "系统功能",
+    "errorPages": "异常页",
+    "systemManage": "系统管理",
+    "systemManageNested": "系统管理（嵌套）",
+    "detail": "详情",
+    "about": "关于"
+  },
+  "tabs": {
+    "closeCurrent": "关闭当前",
+    "closeOthers": "关闭其他",
+    "closeAll": "关闭全部",
+    "more": "更多"
+  },
+  "header": {
+    "search": "搜索",
+    "fullscreen": "全屏",
+    "language": "语言",
+    "theme": "主题",
+    "messages": "消息",
+    "profile": "个人中心",
+    "logout": "退出登录"
+  },
+  "dashboard": {
+    "welcome": "早安, {{name}}, 今天又是充满活力的一天!",
+    "weather": "今日多云转晴, 20°C - 25°C!",
+    "pageViews": "访问量",
+    "turnover": "成交额",
+    "downloads": "下载量",
+    "orders": "成交量",
+    "projects": "项目数",
+    "todos": "待办",
+    "messages": "消息",
+    "downloadTrend": "下载量",
+    "registerTrend": "注册量"
+  },
+  "detail": {
+    "hint": "本页支持传参（如 ?id=1），但不多开，同一页仅一个 Tab。",
+    "noParams": "当前无参数，可通过 URL 传入如 ?id=1"
+  },
+  "footer": {
+    "copyright": "Copyright MIT © 2025"
+  }
+}

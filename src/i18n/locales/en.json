@@ -1,0 +1,51 @@
+{
+  "docs": {
+    "openWithId": "Open (id={{id}})",
+    "multiOpenHint": "This page supports multi-open: use /docs?id=1, /docs?id=2 to open multiple tabs."
+  },
+  "menu": {
+    "home": "Home",
+    "docs": "Documents",
+    "system": "System",
+    "errorPages": "Error Pages",
+    "systemManage": "System Management",
+    "systemManageNested": "System Manage (nested)",
+    "detail": "Detail",
+    "about": "About"
+  },
+  "tabs": {
+    "closeCurrent": "Close Current",
+    "closeOthers": "Close Others",
+    "closeAll": "Close All",
+    "more": "More"
+  },
+  "header": {
+    "search": "Search",
+    "fullscreen": "Fullscreen",
+    "language": "Language",
+    "theme": "Theme",
+    "messages": "Messages",
+    "profile": "Profile",
+    "logout": "Logout"
+  },
+  "dashboard": {
+    "welcome": "Good morning, {{name}}, have a nice day!",
+    "weather": "Cloudy to clear today, 20°C - 25°C!",
+    "pageViews": "Page Views",
+    "turnover": "Turnover",
+    "downloads": "Downloads",
+    "orders": "Orders",
+    "projects": "Projects",
+    "todos": "To-do",
+    "messages": "Messages",
+    "downloadTrend": "Downloads",
+    "registerTrend": "Registrations"
+  },
+  "detail": {
+    "hint": "This page accepts params (e.g. ?id=1) but does not multi-open; only one tab.",
+    "noParams": "No params. Try adding ?id=1 to the URL."
+  },
+  "footer": {
+    "copyright": "Copyright MIT © 2025"
+  }
+}

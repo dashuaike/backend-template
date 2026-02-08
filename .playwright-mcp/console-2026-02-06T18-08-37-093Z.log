@@ -1,0 +1,74 @@
+[     166ms] [WARNING] No `HydrateFallback` element provided to render during initial hydration @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=9e9785c8:635
+[     186ms] [WARNING] Matched leaf route at location "/" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page. @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=9e9785c8:635
+[     187ms] [ERROR] Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem. @ http://localhost:5173/node_modules/.vite/deps/react.js?v=9e9785c8:391
+[     189ms] [ERROR] Error handled by React Router default ErrorBoundary: TypeError: Cannot read properties of null (reading 'useMemo')
+    at exports.useMemo (http://localhost:5173/node_modules/.vite/deps/react.js?v=9e9785c8:947:35)
+    at useMenuItems (http://localhost:5173/src/hooks/useMenuItems.tsx?t=1770400183805:74:10)
+    at Layout (http://localhost:5173/src/components/Layout/index.tsx?t=1770401301569:43:21)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:18509:20)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:5654:24)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:7475:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:8525:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:997:72)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:12561:98)
+    at workLoopConcurrentByScheduler (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:12557:11) @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=9e9785c8:6199
+[     190ms] [WARNING] Matched leaf route at location "/" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page. @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=9e9785c8:635
+[     191ms] [ERROR] Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem. @ http://localhost:5173/node_modules/.vite/deps/react.js?v=9e9785c8:391
+[     191ms] [ERROR] Error handled by React Router default ErrorBoundary: TypeError: Cannot read properties of null (reading 'useMemo')
+    at exports.useMemo (http://localhost:5173/node_modules/.vite/deps/react.js?v=9e9785c8:947:35)
+    at useMenuItems (http://localhost:5173/src/hooks/useMenuItems.tsx?t=1770400183805:74:10)
+    at Layout (http://localhost:5173/src/components/Layout/index.tsx?t=1770401301569:43:21)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:18509:20)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:5654:24)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:7475:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:8525:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:997:72)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:12561:98)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:12424:43) @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=9e9785c8:6199
+[     192ms] [ERROR] %o
+
+%s
+
+%s
+ TypeError: Cannot read properties of null (reading 'useMemo')
+    at exports.useMemo (http://localhost:5173/node_modules/.vite/deps/react.js?v=9e9785c8:947:35)
+    at useMenuItems (http://localhost:5173/src/hooks/useMenuItems.tsx?t=1770400183805:74:10)
+    at Layout (http://localhost:5173/src/components/Layout/index.tsx?t=1770401301569:43:21)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:18509:20)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:5654:24)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:7475:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:8525:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:997:72)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:12561:98)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:12424:43) The above error occurred in the <Layout> component. React will try to recreate this component tree from scratch using the error boundary you provided, RenderErrorBoundary. @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:7000
+[     192ms] [ERROR] React Router caught the following error during render TypeError: Cannot read properties of null (reading 'useMemo')
+    at exports.useMemo (http://localhost:5173/node_modules/.vite/deps/react.js?v=9e9785c8:947:35)
+    at useMenuItems (http://localhost:5173/src/hooks/useMenuItems.tsx?t=1770400183805:74:10)
+    at Layout (http://localhost:5173/src/components/Layout/index.tsx?t=1770401301569:43:21)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:18509:20)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:5654:24)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:7475:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:8525:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:997:72)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:12561:98)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=9e9785c8:12424:43) @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=9e9785c8:6238
+[   17618ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:5173/node_modules/.vite/deps/antd_locale_zh_CN.js?v=2028dba6:0
+[   17622ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:5173/node_modules/.vite/deps/antd.js?v=c5177604:0
+[   17622ms] [ERROR] Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED @ http://localhost:5173/node_modules/.vite/deps/react-i18next.js?v=c5177604:0
+[   17622ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:5173/node_modules/.vite/deps/antd_locale_en_US.js?v=a8a392c4:0
+[   19952ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/router.tsx:0
+[   19953ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/i18n/index.ts:0
+[   19953ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/src/index.css:0
+[   19953ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=61bad0af:0
+[   19953ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c5177604:0
+[   19953ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=a12ad19f:0
+[   19967ms] [ERROR] WebSocket connection to 'ws://localhost:5173/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/@vite/client:1034
+[   23335ms] [ERROR] WebSocket connection to 'ws://localhost:5173/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:5173/@vite/client:1034
